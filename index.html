@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027 · 元旦快乐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffe4b1;background:linear-gradient(#080e29,#242052 49%,#ab5077 78%,#ffa779 84%,#43265a 84%,#090e29);text-align:center}canvas,main{position:fixed;inset:0}main{pointer-events:none;display:grid;place-content:center;padding-bottom:7svh;width:100%;text-shadow:0 3px 25px #190e39}body{height:100svh}small{font:12px Georgia;letter-spacing:4px}b{font:clamp(90px,min(29vw,23vh),220px)/1.1 Georgia;letter-spacing:-.055em;padding-right:.055em;background:linear-gradient(#fffbe0,#ffce82 68%,#ef9169);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 20px #ffb86b40)}h1{margin:0;font:600 clamp(30px,6vh,56px) serif;letter-spacing:.24em;text-indent:.24em;color:#fff3d8}p{margin:2vh auto 3vh;width:min(89vw,460px);font:17px/1.8 serif;color:white;min-height:3.6em;display:grid;align-content:center;white-space:pre-line}button{pointer-events:auto;margin:auto;cursor:pointer;border:1px solid #ffe6ac;border-radius:50px;background:linear-gradient(115deg,#ffdf98,#ffad81);color:#571b36;font:bold 17px sans-serif;padding:15px 32px;box-shadow:0 0 32px #ff936063}button:active{transform:scale(.95)}footer{position:fixed;bottom:4%;width:100%;font:13px sans-serif;color:#ffe9d7;letter-spacing:2px;pointer-events:none}
+</style>
+<canvas></canvas><main><small>✦　JAN 01　✦</small><b>2027</b><h1>元旦快乐</h1><p aria-live="polite">新年的第一份祝福，等你拆开</p><button>✧　拆开新年祝福　✧</button></main><footer>轻点夜空，放一朵烟花</footer>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),bg=document.createElement('canvas'),a=bg.getContext('2d'),R=Math.random,colors=['#ffbb63','#ff779f','#ffe8a3','#a1dbff'],tau=Math.PI*2
+let w,h,particles=[]
+function resize(){
+w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2)
+c.width=bg.width=w*d;c.height=bg.height=h*d;c.style.width=w+'px';c.style.height=h+'px';g.scale(d,d);a.scale(d,d)
+for(let i=0;i<w*.55;i++){a.fillStyle='rgba(255,238,194,'+R()+')';a.beginPath();a.arc(R()*w,R()*h*.82,R()*1.4,0,tau);a.fill()}
+let y=h*.84
+for(let k=0;k<2;k++)for(let x=0;x<w;){
+let l=10+R()*26,t=y-h*(.02+R()*.11)*(1-k*.26)
+a.fillStyle=k?'#11112e':'#41254e';a.fillRect(x,t,l,y-t+1);if(R()<.3)a.fillRect(x+l/2,t-15,1,16)
+for(let u=x+3;u<x+l-2;u+=5)for(let v=t+4;v<y;v+=7)if(R()<.32){a.fillStyle=R()<.6?'#ffbc78':'#cf7fa0';a.fillRect(u,v,2,3)}
+x+=l}
+for(let i=0;i<w*2;i++){a.fillStyle=colors[i%4]+'45';a.fillRect(R()*w,y+R()**2*h*.16,R()*16,1)}
+}
+onresize=resize;resize()
+function burst(x,y){
+let color=colors[Math.floor(R()*4)],size=Math.min(w*.25,h*.22)*(1+R()*.5)
+for(let i=0;i<128;i++){let angle=tau*i/128,r=size*(.35+.65*R()**.45)
+particles.push({x,y,u:r*Math.cos(angle),v:r*Math.sin(angle),color:i%5?color:'#fff9dc',start:performance.now(),life:1500+R()*900})}
+particles=particles.slice(-1450)}
+function pair(){burst(w*.13,h*.195);burst(w*.87,h*.25)}
+pair();setInterval(()=>burst(w*(R()<.5?.05+R()*.21:.74+R()*.21),h*(.08+R()*.32)),1350)
+function draw(now){
+g.clearRect(0,0,w,h);g.drawImage(bg,0,0,w,h);g.globalCompositeOperation='lighter'
+particles=particles.filter(p=>now-p.start<p.life)
+for(let p of particles){let t=Math.max(0,(now-p.start)/p.life),f=1-Math.exp(-4*t),q=1-Math.exp(-4*Math.max(0,t-.045)),x=p.x+p.u*f,y=p.y+p.v*f+95*t*t
+g.globalAlpha=(1-t)**1.4;g.strokeStyle=g.fillStyle=p.color;g.beginPath();g.moveTo(p.x+p.u*q,p.y+p.v*q+95*t*t-9*t);g.lineTo(x,y);g.stroke();g.fillRect(x-1,y-1,2,2)}
+g.globalAlpha=1;g.globalCompositeOperation='source-over';requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+c.onpointerdown=e=>burst(e.clientX,e.clientY)
+let wishes=['愿你早晨有期待，夜里睡得香，\n醒来又是喜欢的一天。','愿你认真复习的每一页，\n都刚好出现在考卷上。','愿你想见的人，\n也正买好来见你的车票。','愿你有钱买花，有空看海，\n还有人陪你吃凌晨的夜宵。','愿你和家人平平安安，\n饭桌上总有说不完的笑话。','愿你偶尔绕点远路，\n也能撞见一场漂亮的日落。','愿你在年底回看这一年时，\n笑着说一句，好多愿望都实现了！'],i=0
+document.querySelector('button').onclick=function(){pair();let p=document.querySelector('p');p.textContent=wishes[i++%wishes.length];p.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],400);this.textContent='✧　再拆一份祝福　✧'}
+</script></html>
